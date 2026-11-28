@@ -76,7 +76,9 @@ export const galleryUsage = async (
     return undefined;
   }
   const source = await readFile(fromRoot(page.file), "utf-8");
-  const start = source.search(new RegExp(`^(?:pub(?:\\(crate\\))? )?fn ${page.fn}\\(`, "mu"));
+  const start = source.search(
+    new RegExp(`^(?:pub(?:\\(crate\\))? )?fn ${page.fn}\\(`, "mu")
+  );
   if (start === -1) {
     return undefined;
   }
@@ -118,7 +120,7 @@ export const cargoLines = (closure: GpuiItem[]): string => {
     }
   }
   return [...crates.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
+    .toSorted(([a], [b]) => a.localeCompare(b))
     .map(([name, spec]) => {
       const pairs = Object.entries(spec).map(
         ([key, value]) => `${key} = ${tomlValue(value)}`

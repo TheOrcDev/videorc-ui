@@ -1538,7 +1538,7 @@
       "type": "registry:ui",
       "title": "Selectable Text",
       "description": "Pointer-selectable copy for values a streamer may select and copy.",
-      "registryDependencies": ["@videorc/utils"],
+      "registryDependencies": ["@videorc/theme", "@videorc/utils"],
       "files": [
         {
           "path": "components/ui/selectable-text.tsx",
@@ -2373,7 +2373,7 @@
       "type": "registry:ui",
       "title": "Bar Visualizer",
       "description": "A row of level bars for mic meters. Vendored from ElevenLabs UI and adapted for Videorc: currentColor bars, unstyled container, levels from a central analyser.",
-      "registryDependencies": ["@videorc/utils"],
+      "registryDependencies": ["@videorc/theme", "@videorc/utils"],
       "files": [
         {
           "path": "components/ui/bar-visualizer.tsx",
@@ -2386,7 +2386,7 @@
       "type": "registry:ui",
       "title": "Live Waveform",
       "description": "Imperative waveform painter for mic preview: centred bars from analyser snapshots, idle midline, preparation shape.",
-      "registryDependencies": ["@videorc/utils"],
+      "registryDependencies": ["@videorc/theme", "@videorc/utils"],
       "files": [
         {
           "path": "components/ui/live-waveform.tsx",
@@ -2400,7 +2400,7 @@
       "title": "Sound Pad",
       "description": "Audiocn-style soundboard pads and grid: modes, playing ring, hotkey chip, progress ring/bar/fill.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@videorc/utils"],
+      "registryDependencies": ["@videorc/theme", "@videorc/utils"],
       "files": [
         {
           "path": "components/ui/sound-pad.tsx",
@@ -2414,7 +2414,7 @@
       "title": "QR Code",
       "description": "Dark-on-light QR for Phone Pair: ECC Medium, quiet zone of 2, scanners need the contrast in both themes.",
       "dependencies": ["uqr"],
-      "registryDependencies": ["@videorc/utils"],
+      "registryDependencies": ["@videorc/theme", "@videorc/utils"],
       "files": [
         {
           "path": "components/ui/qr-code.tsx",

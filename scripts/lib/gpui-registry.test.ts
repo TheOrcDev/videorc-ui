@@ -67,12 +67,14 @@ describe("registry-gpui.json", () => {
   it("ships every kit module but lib.rs", () => {
     const modules = index.items.flatMap((item: { files: { path: string }[] }) =>
       item.files
-        .map((file) => /src\/(\w+)\.rs$/u.exec(file.path)?.[1])
+        .map(
+          (file) => /src\/(?<module>\w+)\.rs$/u.exec(file.path)?.groups?.module
+        )
         .filter(Boolean)
     );
     expect(indexProblems(index, [...modules, "lib"])).toEqual([]);
-    expect(indexProblems(index, [...modules, "list_row"])).toEqual([
-      "gpui/kit/src/list_row.rs is in no item: add it to an item in registry-gpui.json.",
+    expect(indexProblems(index, [...modules, "unshipped"])).toEqual([
+      "gpui/kit/src/unshipped.rs is in no item: add it to an item in registry-gpui.json.",
     ]);
   });
 
@@ -105,7 +107,7 @@ describe("the twin check", () => {
 
   it("reads a group given as a constant (Dialog's sizes)", () => {
     expect(
-      reactVariantGroups(read("components/ui/dialog.tsx")).size?.sort()
+      reactVariantGroups(read("components/ui/dialog.tsx")).size?.toSorted()
     ).toEqual(["lg", "md", "sm", "xl"]);
   });
 
