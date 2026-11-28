@@ -67,9 +67,8 @@ describe("registry-gpui.json", () => {
   it("ships every kit module but lib.rs", () => {
     const modules = index.items.flatMap((item: { files: { path: string }[] }) =>
       item.files
-        .map(
-          (file) => /src\/(?<module>\w+)\.rs$/u.exec(file.path)?.groups?.module
-        )
+        // oxlint-disable-next-line prefer-named-capture-group -- a named group needs ES2018; tsconfig targets ES2017 and next build type-checks this file.
+        .map((file) => /src\/(\w+)\.rs$/u.exec(file.path)?.[1])
         .filter(Boolean)
     );
     expect(indexProblems(index, [...modules, "lib"])).toEqual([]);
