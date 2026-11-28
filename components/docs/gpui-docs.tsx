@@ -13,6 +13,8 @@ import {
 import type { GpuiItem } from "@/lib/docs/gpui";
 import { readSource } from "@/lib/docs/read-source";
 
+// split() keeps only captured parts, so the group is required (a named one needs ES2018 here).
+// oxlint-disable-next-line prefer-named-capture-group
 const INLINE = /(\[`[^`]+`\]|`[^`]+`)/gu;
 const LIST_ITEM = /^- /u;
 const CONTINUATION = /^ {2}/u;
@@ -25,11 +27,12 @@ const INIT = `pub fn init(cx: &mut gpui::App) {
 /** `code` and rustdoc's [`link`] as inline code; the rest as text. */
 const inline = (text: string): ReactNode[] =>
   text.split(INLINE).map((part, index) => {
-    const code = part.startsWith("[`")
-      ? part.slice(2, -2)
-      : part.startsWith("`")
-        ? part.slice(1, -1)
-        : undefined;
+    let code: string | undefined;
+    if (part.startsWith("[`")) {
+      code = part.slice(2, -2);
+    } else if (part.startsWith("`")) {
+      code = part.slice(1, -1);
+    }
     // oxlint-disable-next-line react/no-array-index-key -- a fixed split of one string.
     return code === undefined ? part : <code key={index}>{code}</code>;
   });
@@ -95,7 +98,7 @@ export const GpuiDocs = async ({ item }: GpuiDocsProps) => {
           .map((file) => file.target.slice("src/".length, -".rs".length))
       )
     ),
-  ].sort();
+  ].toSorted();
   const patches = item.meta.patches ?? [];
 
   return (
@@ -116,11 +119,10 @@ export const GpuiDocs = async ({ item }: GpuiDocsProps) => {
       <p>
         Elsewhere, copy the files of{" "}
         <a href={gpuiItemUrl(item.name)}>its registry item</a> and its
-        dependencies into a crate of your own ({files.length} files, each to
-        its <code>target</code>), and give it a <code>lib.rs</code> that
-        declares the modules and sets up gpui-base before the first window
-        opens. The crate needs these dependencies, pinned exactly as the kit
-        pins them:
+        dependencies into a crate of your own ({files.length} files, each to its{" "}
+        <code>target</code>), and give it a <code>lib.rs</code> that declares
+        the modules and sets up gpui-base before the first window opens. The
+        crate needs these dependencies, pinned exactly as the kit pins them:
       </p>
       <ServerCodeBlock
         code={`// lib.rs\n${modules.map((module) => `pub mod ${module};`).join("\n")}\n\n${INIT}`}
@@ -134,21 +136,23 @@ export const GpuiDocs = async ({ item }: GpuiDocsProps) => {
       />
       {patches.length > 0 && (
         <p>
-          The kit builds with a patched copy of {patches.join(", ")} through
-          the workspace&apos;s <code>[patch.crates-io]</code> (videorc-ui&apos;s{" "}
-          <code>gpui/patches/</code>): without it, weight 500 draws SF
-          Regular instead of SF Medium on macOS.
+          The kit builds with a patched copy of {patches.join(", ")} through the
+          workspace&apos;s <code>[patch.crates-io]</code> (videorc-ui&apos;s{" "}
+          <code>gpui/patches/</code>): without it, weight 500 draws SF Regular
+          instead of SF Medium on macOS.
         </p>
       )}
 
       <h2>Gallery</h2>
       {shots ? (
-        <div className="not-prose my-4 overflow-hidden rounded-panel border">
+        <div className="not-prose rounded-panel my-4 overflow-hidden border">
+          {/* oxlint-disable-next-line next/no-img-element -- a static gallery shot from the registry, not an optimised image. */}
           <img
             alt={`${item.title} in the GPUI gallery, light`}
             className="block w-full dark:hidden"
             src={shots.light}
           />
+          {/* oxlint-disable-next-line next/no-img-element -- a static gallery shot from the registry, not an optimised image. */}
           <img
             alt={`${item.title} in the GPUI gallery, dark`}
             className="hidden w-full dark:block"
@@ -157,9 +161,10 @@ export const GpuiDocs = async ({ item }: GpuiDocsProps) => {
         </div>
       ) : (
         <p>
-          No shot yet: the gallery&apos;s shots are taken on a macOS runner.
-          Run it with <code>cargo run -p videorc-gallery -- --item {item.name}</code>{" "}
-          in <code>gpui/</code>.
+          No shot yet: the gallery&apos;s shots are taken on a macOS runner. Run
+          it with{" "}
+          <code>cargo run -p videorc-gallery -- --item {item.name}</code> in{" "}
+          <code>gpui/</code>.
         </p>
       )}
 
@@ -168,8 +173,8 @@ export const GpuiDocs = async ({ item }: GpuiDocsProps) => {
           <h2>Usage</h2>
           <p>
             The gallery&apos;s page for it, <code>{usage.file}</code>, which
-            builds with the kit. Each function takes the appearance it draws
-            in; an app leaves it out and the window&apos;s appearance applies.
+            builds with the kit. Each function takes the appearance it draws in;
+            an app leaves it out and the window&apos;s appearance applies.
           </p>
           <ServerCodeBlock code={usage.code} lang="rust" themes={codeThemes} />
         </>
