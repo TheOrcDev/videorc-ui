@@ -1381,6 +1381,7 @@
       },
       "registryDependencies": [
         "@videorc-gpui/icons",
+        "@videorc-gpui/label",
         "@videorc-gpui/popover",
         "@videorc-gpui/theme"
       ]
