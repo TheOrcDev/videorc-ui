@@ -2,7 +2,9 @@
 //! control. Disabled peers dim it; the cursor stays the arrow (desktop
 //! controls never take not-allowed).
 
-use gpui::{App, ElementId, FontWeight, IntoElement, SharedString, Text, Window, div, prelude::*, px};
+use gpui::{
+    App, ElementId, FontWeight, IntoElement, SharedString, Text, Window, div, prelude::*, px,
+};
 
 use crate::theme::{Appearance, hsla, resolve};
 
