@@ -2139,6 +2139,7 @@
         ]
       },
       "registryDependencies": [
+        "@videorc-gpui/label",
         "@videorc-gpui/theme"
       ]
     },
