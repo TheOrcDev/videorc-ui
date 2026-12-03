@@ -915,6 +915,7 @@
         ]
       },
       "registryDependencies": [
+        "@videorc-gpui/label",
         "@videorc-gpui/theme"
       ]
     },
@@ -1766,6 +1767,7 @@
       },
       "registryDependencies": [
         "@videorc-gpui/badge",
+        "@videorc-gpui/label",
         "@videorc-gpui/theme"
       ]
     },
@@ -2474,6 +2476,7 @@
       },
       "registryDependencies": [
         "@videorc-gpui/icons",
+        "@videorc-gpui/label",
         "@videorc-gpui/theme"
       ]
     },
