@@ -187,8 +187,14 @@ pub fn ambient_ground() -> Option<Color> {
 }
 
 /// Runs `draw` with `ground` as the ambient ground, and puts the outer one
-/// back after, even if `draw` panics.
+/// back after, even if `draw` panics. `ground` must be opaque: `faded_over`
+/// blends over it as if nothing showed through.
 pub fn with_ground<R>(ground: Color, draw: impl FnOnce() -> R) -> R {
+    debug_assert_eq!(
+        ground & 0xff,
+        0xff,
+        "an ambient ground must be opaque, got {ground:#010x}"
+    );
     struct Restore;
     impl Drop for Restore {
         fn drop(&mut self) {
@@ -356,6 +362,23 @@ mod tests {
         });
         assert!(caught.is_err());
         assert_eq!(ambient_ground(), None);
+    }
+
+    #[test]
+    fn every_floating_fill_is_an_opaque_ground() {
+        for appearance in Appearance::ALL {
+            let t = appearance.theme();
+            for fill in [t.glass_float, t.glass_float_dialog, t.glass_float_tooltip] {
+                assert_eq!(fill & 0xff, 0xff, "{}: {fill:#010x}", appearance.name());
+            }
+        }
+    }
+
+    #[test]
+    #[cfg(debug_assertions)]
+    #[should_panic(expected = "an ambient ground must be opaque")]
+    fn a_translucent_ground_fails_loudly() {
+        with_ground(0x16161680, || ());
     }
 
     #[test]
