@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:lib",
       "title": "Theme",
-      "description": "Videorc's design tokens for GPUI, generated from the same stylesheet as the React theme, every appearance resolved to sRGB; the appearance a window draws, Increase Contrast and Reduce Motion; Liquid Chrome's rasterised fills, beads and token shadows; the overlay motion; and the kit's window frame. Every GPUI item depends on it.",
+      "description": "Videorc's design tokens for GPUI, generated from the same stylesheet as the React theme, every appearance resolved to sRGB; the appearance a window draws, Increase Contrast and Reduce Motion; Liquid Chrome's rasterised fills, beads and token shadows; the overlay motion; tabular figures (`tabular-nums`); and the kit's window frame. Every GPUI item depends on it.",
       "files": [
         {
           "path": "gpui/kit/src/theme.rs",
@@ -48,6 +48,11 @@
           "path": "gpui/kit/src/balanced_text.rs",
           "type": "registry:file",
           "target": "src/balanced_text.rs"
+        },
+        {
+          "path": "gpui/kit/src/tabular_nums.rs",
+          "type": "registry:file",
+          "target": "src/tabular_nums.rs"
         }
       ],
       "meta": {
