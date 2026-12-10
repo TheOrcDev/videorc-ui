@@ -13,3 +13,10 @@ resvg.workspace = true
 image.workspace = true
 qrcode.workspace = true
 smallvec.workspace = true
+
+[features]
+# Videorc's patched gpui-pre has `aria_modal` (an open dialog leaves the page
+# behind it out of the accessibility tree, as Radix's `aria-hidden`); stock
+# gpui-pre, which this repo builds with, does not. Videorc's kit turns this
+# on; here it stays off, and `--all-features` does not build.
+aria-modal = []
