@@ -53,6 +53,11 @@
           "path": "gpui/kit/src/tabular_nums.rs",
           "type": "registry:file",
           "target": "src/tabular_nums.rs"
+        },
+        {
+          "path": "gpui/kit/src/a11y_disabled.rs",
+          "type": "registry:file",
+          "target": "src/a11y_disabled.rs"
         }
       ],
       "meta": {
@@ -1255,6 +1260,7 @@
       },
       "registryDependencies": [
         "@videorc-gpui/icons",
+        "@videorc-gpui/label",
         "@videorc-gpui/theme"
       ]
     },
@@ -1477,6 +1483,7 @@
         ]
       },
       "registryDependencies": [
+        "@videorc-gpui/label",
         "@videorc-gpui/theme"
       ]
     },
@@ -1512,6 +1519,7 @@
         ]
       },
       "registryDependencies": [
+        "@videorc-gpui/label",
         "@videorc-gpui/section-label",
         "@videorc-gpui/theme"
       ]
@@ -1798,6 +1806,7 @@
       },
       "registryDependencies": [
         "@videorc-gpui/badge",
+        "@videorc-gpui/label",
         "@videorc-gpui/status-dot",
         "@videorc-gpui/theme"
       ]
@@ -1868,6 +1877,7 @@
       },
       "registryDependencies": [
         "@videorc-gpui/icons",
+        "@videorc-gpui/label",
         "@videorc-gpui/popover",
         "@videorc-gpui/shortcut-keys",
         "@videorc-gpui/theme",
@@ -1999,6 +2009,7 @@
       "registryDependencies": [
         "@videorc-gpui/dialog",
         "@videorc-gpui/icons",
+        "@videorc-gpui/label",
         "@videorc-gpui/theme"
       ]
     },
@@ -2110,6 +2121,7 @@
       },
       "registryDependencies": [
         "@videorc-gpui/badge",
+        "@videorc-gpui/label",
         "@videorc-gpui/theme",
         "@videorc-gpui/tooltip"
       ]
