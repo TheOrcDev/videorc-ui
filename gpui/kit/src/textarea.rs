@@ -10,6 +10,10 @@
 //!
 //! Notes and other full-bleed surfaces call [`Textarea::plain`] to drop the
 //! fill, rim and ring (Electron's `bg-transparent border-0 focus-visible:ring-0`).
+//!
+//! A right-click opens the same menu as [`Input`](crate::input::Input)'s
+//! (`text_menu`): spelling suggestions, then Cut, Copy, Paste and Select All,
+//! as the browser's native menu did on Electron's `<textarea>`.
 
 use gpui::{
     App, ElementId, Entity, Focusable, IntoElement, Pixels, SharedString, Window, prelude::*, px,
@@ -159,6 +163,7 @@ impl RenderOnce for Textarea {
         } else {
             hsla(fade(with_alpha(t.input, 0.5)))
         };
+        let menu_id = SharedString::from(format!("{}/text-menu", self.id));
         let mut frame = gpui_base::InputBase::new(self.id)
             .semantic_owner(self.state.entity_id())
             .focused(focused)
@@ -196,6 +201,23 @@ impl RenderOnce for Textarea {
             .update(cx, |state, _| state.set_accessibility(semantics));
         if let Some(label) = self.accessibility_label {
             frame = frame.accessibility_label(label);
+        }
+        // The field's right-click menu (`text_menu`), as `Input`'s: a
+        // right-click focuses the field first, so the menu's rows act on it
+        // and focus comes back to it. A disabled field offers none.
+        if !disabled {
+            let focus = self.state.read(cx).focus_handle(cx);
+            frame = frame.on_mouse_down(gpui::MouseButton::Right, move |_, window, cx| {
+                focus.focus(window, cx);
+            });
+            let state = self.state.clone();
+            frame = crate::context_menu::attach(
+                frame,
+                menu_id,
+                move |window, cx| crate::input::build_text_menu(&state, window, cx),
+                window,
+                cx,
+            );
         }
         frame.child(self.state.clone())
     }
