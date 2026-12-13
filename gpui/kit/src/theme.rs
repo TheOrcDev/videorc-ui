@@ -99,6 +99,12 @@ pub fn forced_colors() -> Option<&'static Theme> {
         .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
+/// Whether `theme` is the forced palette in use: a control told only by its
+/// fill (a switch's track) draws Windows' own contrast form there.
+pub fn is_forced(theme: &Theme) -> bool {
+    forced_colors().is_some_and(|forced| std::ptr::eq(forced, theme))
+}
+
 /// The tokens in a contrast theme's system colours, as Chromium's forced
 /// colours repaint a page (Electron's look under a Windows contrast theme):
 /// every ground is `Canvas`, text and edges `CanvasText`, buttons and chrome
@@ -135,7 +141,7 @@ pub fn forced_theme(c: &SystemColors) -> Theme {
         accent: wash,
         accent_foreground: c.window_text,
         accent_pressed: wash,
-        subtle: c.window,
+        subtle: c.window_text,
         destructive: c.window_text,
         destructive_foreground: c.window,
         live: c.window_text,
@@ -600,6 +606,7 @@ mod tests {
         for ink in [
             t.foreground,
             t.muted_foreground,
+            t.subtle,
             t.card_foreground,
             t.border,
         ] {
