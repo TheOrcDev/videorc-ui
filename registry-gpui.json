@@ -1523,6 +1523,7 @@
       "registryDependencies": [
         "@videorc-gpui/label",
         "@videorc-gpui/section-label",
+        "@videorc-gpui/segmented-control",
         "@videorc-gpui/theme"
       ]
     },
