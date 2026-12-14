@@ -1189,6 +1189,8 @@
         ]
       },
       "registryDependencies": [
+        "@videorc-gpui/context-menu",
+        "@videorc-gpui/input",
         "@videorc-gpui/theme"
       ]
     },
