@@ -371,7 +371,9 @@ impl RenderOnce for Select {
                 .unwrap_or_else(|| SEARCH_PLACEHOLDER.into());
             let search = state.read(cx).search.clone();
             if search.read(cx).presentation().placeholder() != &placeholder {
-                search.update(cx, |search, cx| search.set_placeholder(placeholder, window, cx));
+                search.update(cx, |search, cx| {
+                    search.set_placeholder(placeholder, window, cx)
+                });
             }
         }
         if let Some(handle) = self.track_focus.as_ref()
