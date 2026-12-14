@@ -20,3 +20,7 @@ smallvec.workspace = true
 # gpui-pre, which this repo builds with, does not. Videorc's kit turns this
 # on; here it stays off, and `--all-features` does not build.
 aria-modal = []
+
+[dev-dependencies]
+# Headless GPUI windows for the kit's leak tests (`#[gpui::test]`).
+gpui = { workspace = true, features = ["test-support"] }
