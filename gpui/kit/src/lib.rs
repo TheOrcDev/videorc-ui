@@ -19,6 +19,7 @@
 //! - anything that turns runs on GPUI's animation clock at 60 fps at most,
 //!   and stops under Reduce Motion.
 
+mod a11y_disabled;
 pub mod alert;
 pub mod avatar;
 pub mod badge;
