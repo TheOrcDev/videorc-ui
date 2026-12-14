@@ -410,6 +410,11 @@
           "target": "icons/layout.svg"
         },
         {
+          "path": "gpui/kit/icons/lightbulb.svg",
+          "type": "registry:file",
+          "target": "icons/lightbulb.svg"
+        },
+        {
           "path": "gpui/kit/icons/lightning.svg",
           "type": "registry:file",
           "target": "icons/lightning.svg"
