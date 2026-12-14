@@ -355,7 +355,10 @@ pub(crate) fn section(
     words: &'static str,
     body: impl IntoElement,
 ) -> impl IntoElement {
+    // An id per section, so the same control in two sections of one page
+    // (three WindowHeaders, say) is two accessibility nodes, not one.
     div()
+        .id(words)
         .flex()
         .flex_col()
         .gap(px(8.))
