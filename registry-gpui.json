@@ -455,6 +455,16 @@
           "target": "icons/microphone.svg"
         },
         {
+          "path": "gpui/kit/icons/microphone-slash-duotone.svg",
+          "type": "registry:file",
+          "target": "icons/microphone-slash-duotone.svg"
+        },
+        {
+          "path": "gpui/kit/icons/microphone-slash.svg",
+          "type": "registry:file",
+          "target": "icons/microphone-slash.svg"
+        },
+        {
           "path": "gpui/kit/icons/monitor-duotone.svg",
           "type": "registry:file",
           "target": "icons/monitor-duotone.svg"

@@ -7,8 +7,8 @@ use gpui::{AnyElement, App, Entity, IntoElement, SharedString, Window, div, prel
 use videorc_kit::{
     Alert, AlertVariant, Appearance, Avatar, Badge, BadgeVariant, Button, ButtonSize,
     ButtonVariant, ChatPlatform, Collapsible, Empty, GroupedList, IconName, ListRow, NavigableRow,
-    PanelSection, SectionLabel, Separator, SettingsGroup, SettingsRow, Skeleton, Spinner, Switch,
-    hsla, icon,
+    PanelSection, SectionLabel, Separator, SettingsGroup, SettingsRow, ShortcutKeys, Skeleton,
+    Spinner, Switch, hsla, icon,
 };
 
 use crate::section;
@@ -239,6 +239,13 @@ pub fn navigable_row_page(a: Appearance, _: &mut Window, _: &mut App) -> AnyElem
                 .row(
                     NavigableRow::new("output", "Output", "1080p · 60 fps")
                         .icon(glyph(IconName::Info))
+                        .on_navigate(|_, _, _| {})
+                        .appearance(a),
+                )
+                .row(
+                    NavigableRow::new("chat", "Chat", "In Stream Manager")
+                        .icon(glyph(IconName::Info))
+                        .keys(ShortcutKeys::accelerator("CmdOrCtrl+Shift+J").appearance(a))
                         .on_navigate(|_, _, _| {})
                         .appearance(a),
                 )
