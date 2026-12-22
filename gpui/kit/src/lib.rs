@@ -60,6 +60,7 @@ pub mod platform_glyph;
 pub mod popover;
 pub mod power_slider;
 pub mod progress;
+pub mod prompter;
 pub mod qr_code;
 pub mod scroll_area;
 pub mod section_label;
@@ -133,6 +134,7 @@ pub use platform_glyph::{PlatformGlyph, PlatformMark, VerifiedCheck, VerifiedKin
 pub use popover::Popover;
 pub use power_slider::{PowerSlider, PowerSliderMark};
 pub use progress::Progress;
+pub use prompter::PrompterState;
 pub use qr_code::{DEFAULT_SIZE, QrCode, path_for};
 pub use scroll_area::{CLASSIC_GUTTER, ScrollArea, ScrollbarStyle, set_scrollbar_style};
 pub use section_label::SectionLabel;

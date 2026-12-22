@@ -9,9 +9,9 @@ use videorc_kit::tokens::Color;
 use videorc_kit::{
     Appearance, BarVisualizer, BarVisualizerState, Checkbox, CheckboxChecked, Field, FieldGroup,
     IconName, Input, InputGroup, InputGroupAddon, InputGroupText, InputState, Label, LiveWaveform,
-    QrCode, Segment, SegmentedControl, Slider, SliderState, SoundPad, SoundPadGrid, SoundPadMode,
-    SoundPadProgressVariant, SoundPadSize, Switch, Tabs, TabsVariant, Textarea, TextareaState,
-    ToggleGroup, ToggleItem, hsla, icon,
+    PrompterState, QrCode, Segment, SegmentedControl, Slider, SliderState, SoundPad, SoundPadGrid,
+    SoundPadMode, SoundPadProgressVariant, SoundPadSize, Switch, Tabs, TabsVariant, Textarea,
+    TextareaState, ToggleGroup, ToggleItem, hsla, icon,
 };
 
 use crate::section;
@@ -769,6 +769,39 @@ pub fn live_waveform_page(a: Appearance, _: &mut Window, _: &mut App) -> AnyElem
         ))
         .into_any_element()
 }
+
+/// `prompter`: a script on its reading line, in both directions.
+pub fn prompter_page(a: Appearance, window: &mut Window, cx: &mut App) -> AnyElement {
+    let t = a.theme();
+    let mut page = |id: &'static str, text: &'static str, place: &str, size: f32| {
+        let state = kept(a, id, window, cx, |window, cx| {
+            cx.new(|cx| {
+                let mut state = PrompterState::new(text).appearance(a);
+                state.set_text_size(size, cx);
+                state.set_place(text.find(place).unwrap_or(0), window, cx);
+                state
+            })
+        });
+        let state = state.read(cx).clone();
+        div().w_full().h(px(260.0)).child(state)
+    };
+    let english = page("prompter", PROMPTER_TEXT, "Today", 24.0);
+    let hebrew = page("prompter-rtl", PROMPTER_HEBREW, "היום", 32.0);
+    div()
+        .flex()
+        .flex_col()
+        .gap(px(16.0))
+        .w_full()
+        .child(section(t, "What was read is dim", english))
+        .child(section(t, "Right to left", hebrew))
+        .into_any_element()
+}
+
+const PROMPTER_TEXT: &str = "Hi, and welcome back.\n\nToday I am building a small command line \
+    tool, from an empty folder to a first release.\n\nFirst, the part everybody skips: what it \
+    should not do.\n\nIt has one command, and it does one thing.";
+const PROMPTER_HEBREW: &str = "שלום לכולם וברוכים הבאים.\n\nהיום אנחנו בונים כלי קטן לשורת הפקודה, \
+    מתיקייה ריקה ועד לגרסה הראשונה.";
 
 /// `qr-code`: dark-on-light Phone Pair code.
 pub fn qr_code_page(a: Appearance, _: &mut Window, _: &mut App) -> AnyElement {

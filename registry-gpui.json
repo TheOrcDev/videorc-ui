@@ -2606,6 +2606,35 @@
       ]
     },
     {
+      "name": "prompter",
+      "type": "registry:lib",
+      "title": "Prompter",
+      "description": "A script that moves up past a fixed reading line, read-only: the screen owns the clock and the pace. Redraws only when a device pixel changes, keeps the words on the line at a new size or width, right-to-left too.",
+      "files": [
+        {
+          "path": "gpui/kit/src/prompter.rs",
+          "type": "registry:file",
+          "target": "src/prompter.rs"
+        }
+      ],
+      "meta": {
+        "flavour": "gpui",
+        "crates": {
+          "gpui": {
+            "package": "gpui-pre",
+            "version": "=0.3.14"
+          }
+        },
+        "patches": [
+          "gpui-pre-apple"
+        ]
+      },
+      "registryDependencies": [
+        "@videorc-gpui/icons",
+        "@videorc-gpui/theme"
+      ]
+    },
+    {
       "name": "qr-code",
       "type": "registry:lib",
       "title": "QR Code",
