@@ -110,6 +110,10 @@ const ITEMS: &[Item] = &[
         show: controls::live_waveform_page,
     },
     Item {
+        name: "prompter",
+        show: controls::prompter_page,
+    },
+    Item {
         name: "textarea",
         show: controls::textarea_page,
     },

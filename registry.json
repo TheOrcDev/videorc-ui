@@ -2382,6 +2382,19 @@
       ]
     },
     {
+      "name": "prompter",
+      "type": "registry:ui",
+      "title": "Prompter",
+      "description": "A script that moves up past a fixed reading line, read-only: the screen owns the clock and hands in how far it is.",
+      "registryDependencies": ["@videorc/theme", "@videorc/utils"],
+      "files": [
+        {
+          "path": "components/ui/prompter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "live-waveform",
       "type": "registry:ui",
       "title": "Live Waveform",
