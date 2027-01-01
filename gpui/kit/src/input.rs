@@ -255,6 +255,13 @@ impl RenderOnce for Input {
             .with_label(self.accessibility_label.clone());
         self.state
             .update(cx, |state, _| state.set_accessibility(semantics));
+        // A screen reader finds the spin buttons on their own, away from the
+        // field, so each says which value it moves.
+        let step_name = |verb: &str| match self.accessibility_label.as_ref() {
+            Some(field) => SharedString::from(format!("{verb} {field}")),
+            None => SharedString::from(verb.to_string()),
+        };
+        let (up_name, down_name) = (step_name("Increase"), step_name("Decrease"));
         if let Some(label) = self.accessibility_label {
             frame = frame.accessibility_label(label);
         }
@@ -332,6 +339,7 @@ impl RenderOnce for Input {
                     })
                     .child(stepper_btn(
                         up_id,
+                        up_name,
                         IconName::CaretUp,
                         disabled,
                         t.muted_foreground,
@@ -339,6 +347,7 @@ impl RenderOnce for Input {
                     ))
                     .child(stepper_btn(
                         down_id,
+                        down_name,
                         IconName::CaretDown,
                         disabled,
                         t.muted_foreground,
@@ -351,12 +360,14 @@ impl RenderOnce for Input {
 
 fn stepper_btn(
     id: SharedString,
-    name: IconName,
+    label: SharedString,
+    glyph: IconName,
     disabled: bool,
     ink: Color,
     on_click: impl Fn(&mut Window, &mut App) + 'static,
 ) -> impl IntoElement {
     gpui_base::Button::new(id)
+        .accessibility_label(label)
         .disabled(disabled)
         // The field keeps focus: a press neither moves the focus ring nor
         // blurs the field (which reset an unfocused Output field's value on
@@ -367,7 +378,7 @@ fn stepper_btn(
         .w(px(16.0))
         .items_center()
         .justify_center()
-        .child(icon(name, 10.0, hsla(ink)))
+        .child(icon(glyph, 10.0, hsla(ink)))
         .on_click(move |_, window, cx| on_click(window, cx))
 }
 
